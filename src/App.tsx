@@ -15,7 +15,7 @@ export default function App() {
   const [activeRide, setActiveRide] = useState<RideRecord | null>(null);
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-[#0d1016] sm:p-6">
+    <div className="flex h-screen w-full items-center justify-center overflow-hidden bg-[#0d1016] sm:p-4">
       <div className="phone-shell relative overflow-hidden bg-canvas">
         {screen === 'onboarding' && (
           <OnboardingScreen onStart={() => setScreen(user ? 'home' : 'login')} />
