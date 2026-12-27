@@ -31,19 +31,19 @@ export function HomeScreen({
       type: 'Cab',
       title: 'Aero Cab',
       meta: fares ? `₹${fares.Cab.baseFare} base · ₹${fares.Cab.perKm}/km` : '4 seats · AC',
-      img: '/images/vehicle-cab.png',
+      img: '/images/vehicle-cab.jpg',
     },
     {
       type: 'Auto',
       title: 'Aero Auto',
       meta: fares ? `₹${fares.Auto.baseFare} base · ₹${fares.Auto.perKm}/km` : '3 seats · Fast',
-      img: '/images/vehicle-auto.png',
+      img: '/images/vehicle-auto.jpg',
     },
     {
       type: 'Bike',
       title: 'Aero Bike',
       meta: fares ? `₹${fares.Bike.baseFare} base · ₹${fares.Bike.perKm}/km` : '1 seat · Beat traffic',
-      img: '/images/vehicle-bike.png',
+      img: '/images/vehicle-bike.jpg',
     },
   ];
 
@@ -73,16 +73,16 @@ export function HomeScreen({
       <button
         type="button"
         onClick={() => onSelectVehicle('Cab')}
-        className="w-full rounded-[26px] bg-[#ECEEF3] p-4 text-left transition-transform active:scale-[0.99]"
+        className="w-full rounded-[26px] bg-[#EBEEF3] p-4 text-left transition-transform active:scale-[0.99]"
       >
         <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
           Nearest Ride
         </span>
-        <div className="my-1 flex h-20 items-center justify-center">
+        <div className="my-1 flex h-24 items-center justify-center overflow-hidden">
           <img
-            src="/images/vehicle-cab.png"
+            src="/images/vehicle-cab.jpg"
             alt="Aero Cab"
-            className="h-full w-auto object-contain drop-shadow-md"
+            className="h-full w-auto scale-125 object-contain"
           />
         </div>
         <div className="flex items-end justify-between">

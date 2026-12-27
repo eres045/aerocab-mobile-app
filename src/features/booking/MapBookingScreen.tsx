@@ -18,21 +18,21 @@ const VEHICLE_META: Record<
 > = {
   Cab: {
     name: 'Aero Cab Sedan',
-    img: '/images/vehicle-cab.png',
+    img: '/images/vehicle-cab.jpg',
     seats: '4 seats',
     speed: '5 min ETA',
     feature: 'Climate AC',
   },
   Auto: {
     name: 'Aero Auto EV',
-    img: '/images/vehicle-auto.png',
+    img: '/images/vehicle-auto.jpg',
     seats: '3 seats',
     speed: '3 min ETA',
     feature: 'Eco Ride',
   },
   Bike: {
     name: 'Aero Bike Express',
-    img: '/images/vehicle-bike.png',
+    img: '/images/vehicle-bike.jpg',
     seats: '1 seat',
     speed: '2 min ETA',
     feature: 'Beat Traffic',
@@ -188,7 +188,7 @@ export function MapBookingScreen({
           <img
             src={meta.img}
             alt={meta.name}
-            className="h-12 w-20 object-contain drop-shadow-lg"
+            className="h-12 w-20 rounded-xl bg-[#EBEEF3] object-contain p-0.5 shadow-lg"
           />
         </div>
 

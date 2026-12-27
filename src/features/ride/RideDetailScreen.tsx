@@ -53,17 +53,17 @@ export function RideDetailScreen({ ride, onBack, onUpdated }: RideDetailScreenPr
   return (
     <div className="flex h-full flex-col overflow-hidden bg-[#2b2d30] text-white">
       {/* Top hero vehicle image */}
-      <div className="relative h-56 shrink-0 bg-gradient-to-b from-[#d8dce2] to-[#989ca3]">
+      <div className="relative h-56 shrink-0 bg-[#EBEEF3]">
         <img
           src={
             ride.vehicleType === 'Bike'
-              ? '/images/vehicle-bike.png'
+              ? '/images/vehicle-bike.jpg'
               : ride.vehicleType === 'Auto'
-                ? '/images/vehicle-auto.png'
-                : '/images/vehicle-cab.png'
+                ? '/images/vehicle-auto.jpg'
+                : '/images/vehicle-cab.jpg'
           }
           alt={ride.vehicleType}
-          className="h-full w-full object-contain p-5 drop-shadow-xl"
+          className="h-full w-full object-contain p-4"
         />
         <button
           type="button"
