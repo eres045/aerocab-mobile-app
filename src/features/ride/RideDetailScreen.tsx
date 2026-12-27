@@ -1,7 +1,8 @@
-import { ArrowLeft, Fuel, MapPin, Shield, Star, Users } from 'lucide-react';
-import { useState } from 'react';
+import { AlertTriangle, ArrowLeft, Fuel, MapPin, Shield, Star, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { GoogleMapView } from '../../components/ui/GoogleMapView';
 import { riderApi } from '../../services/riderApi';
+import { getRiderSocket } from '../../services/socketClient';
 import { RideRecord } from '../../types/app';
 
 interface RideDetailScreenProps {
@@ -12,6 +13,32 @@ interface RideDetailScreenProps {
 
 export function RideDetailScreen({ ride, onBack, onUpdated }: RideDetailScreenProps) {
   const [cancelling, setCancelling] = useState(false);
+  const [sosSent, setSosSent] = useState(false);
+
+  useEffect(() => {
+    const socket = getRiderSocket();
+    socket.emit('ride:join', ride.id);
+    const onStatus = (updated: RideRecord) => {
+      if (updated.id === ride.id) onUpdated(updated);
+    };
+    socket.on('ride:status', onStatus);
+    return () => {
+      socket.off('ride:status', onStatus);
+    };
+  }, [ride.id, onUpdated]);
+
+  const handleSos = async () => {
+    try {
+      await riderApi.createSosTicket({
+        subject: `SOS Alert — Ride ${ride.id}`,
+        description: `Emergency raised during trip ${ride.pickup} → ${ride.drop}`,
+        raisedBy: ride.riderName,
+      });
+      setSosSent(true);
+    } catch {
+      // ignore if offline
+    }
+  };
 
   const handleCancel = async () => {
     setCancelling(true);
@@ -44,6 +71,14 @@ export function RideDetailScreen({ ride, onBack, onUpdated }: RideDetailScreenPr
           className="absolute left-4 top-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-md"
         >
           <ArrowLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={handleSos}
+          className="absolute right-4 top-10 inline-flex h-10 items-center gap-1.5 rounded-full bg-rose-600 px-3.5 text-xs font-bold text-white shadow-lg"
+        >
+          <AlertTriangle className="h-3.5 w-3.5" />
+          {sosSent ? 'SOS Sent' : 'SOS'}
         </button>
       </div>
 

@@ -93,4 +93,16 @@ export const riderApi = {
       method: 'POST',
       body: JSON.stringify({ rideId }),
     }),
+
+  validatePromo: (code: string) =>
+    req<{ ok: boolean; promo: { code: string; discountType: 'percent' | 'flat'; value: number; maxCap: number } }>(
+      '/api/promos/validate',
+      { method: 'POST', body: JSON.stringify({ code }) }
+    ),
+
+  createSosTicket: (payload: { subject: string; description: string; raisedBy: string }) =>
+    req<{ ok: boolean }>('/api/support/tickets', {
+      method: 'POST',
+      body: JSON.stringify({ ...payload, role: 'Rider', priority: 'SOS' }),
+    }),
 };

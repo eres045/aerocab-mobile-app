@@ -51,20 +51,42 @@ export function MapBookingScreen({
   const [drop, setDrop] = useState('Koramangala 4th Block');
   const [estimates, setEstimates] = useState<FareEstimate[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Cash' | 'Wallet'>('UPI');
+  const [promoCode, setPromoCode] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<string | undefined>(undefined);
+  const [promoNote, setPromoNote] = useState('');
   const [booking, setBooking] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const fetchEstimate = (promo?: string) => {
     riderApi
       .estimate({
         pickupLat: 12.9719,
         pickupLng: 77.6101,
         dropLat: 12.9352,
         dropLng: 77.6245,
+        promoCode: promo,
       })
       .then((res) => setEstimates(res.estimates))
       .catch(() => {});
-  }, []);
+  };
+
+  useEffect(() => {
+    fetchEstimate(appliedPromo);
+  }, [appliedPromo]);
+
+  const handleApplyPromo = async () => {
+    const code = promoCode.trim().toUpperCase();
+    if (!code) return;
+    setPromoNote('');
+    try {
+      await riderApi.validatePromo(code);
+      setAppliedPromo(code);
+      setPromoNote(`Applied ${code}`);
+    } catch {
+      setAppliedPromo(undefined);
+      setPromoNote('Invalid or inactive promo code');
+    }
+  };
 
   const currentEst = estimates.find((e) => e.vehicleType === vehicleType);
   const meta = VEHICLE_META[vehicleType];
@@ -86,6 +108,7 @@ export function MapBookingScreen({
         dropLng: 77.6245,
         vehicleType,
         paymentMethod,
+        promoCode: appliedPromo,
       });
       onRideCreated(res.ride);
     } catch (err) {
@@ -155,7 +178,7 @@ export function MapBookingScreen({
 
         <div className="rounded-t-[24px] bg-white px-5 pb-5 pt-3.5">
           {/* Pickup / Drop inputs */}
-          <div className="mb-3 space-y-1.5">
+          <div className="mb-2.5 space-y-1.5">
             <input
               value={pickup}
               onChange={(e) => setPickup(e.target.value)}
@@ -168,6 +191,26 @@ export function MapBookingScreen({
               placeholder="Drop location"
               className="h-9 w-full rounded-xl bg-canvas px-3 text-xs font-medium outline-none ring-1 ring-slate-200 focus:ring-ink"
             />
+            <div className="flex gap-1.5">
+              <input
+                value={promoCode}
+                onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                placeholder="Promo code (optional)"
+                className="h-8 flex-1 rounded-lg bg-canvas px-2.5 text-[11px] font-medium uppercase outline-none ring-1 ring-slate-200 focus:ring-ink"
+              />
+              <button
+                type="button"
+                onClick={handleApplyPromo}
+                className="rounded-lg bg-ink px-3 text-[11px] font-semibold text-white"
+              >
+                Apply
+              </button>
+            </div>
+            {promoNote && (
+              <p className={`text-[10.5px] font-medium ${appliedPromo ? 'text-emerald-600' : 'text-rose-500'}`}>
+                {promoNote}
+              </p>
+            )}
           </div>
 
           {/* Features row */}
