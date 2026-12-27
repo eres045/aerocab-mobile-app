@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+.phone-shell {
+  width: 100%;
+  max-width: 412px;
+  height: 100dvh;
+  max-height: 860px;
+}
+
+@media (min-width: 640px) {
+  .phone-shell {
+    height: 844px;
+    border-radius: 44px;
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.55),
+      0 0 0 10px #171a21,
+      0 0 0 11px rgba(255, 255, 255, 0.1);
+  }
+}

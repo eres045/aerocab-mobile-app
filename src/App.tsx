@@ -1,0 +1,69 @@
+import { useState } from 'react';
+import { useRiderAuth } from './context/RiderAuthContext';
+import { LoginScreen } from './features/auth/LoginScreen';
+import { MapBookingScreen } from './features/booking/MapBookingScreen';
+import { HistoryScreen } from './features/history/HistoryScreen';
+import { HomeScreen } from './features/home/HomeScreen';
+import { OnboardingScreen } from './features/onboarding/OnboardingScreen';
+import { RideDetailScreen } from './features/ride/RideDetailScreen';
+import { AppScreen, RideRecord, VehicleType } from './types/app';
+
+export default function App() {
+  const { user } = useRiderAuth();
+  const [screen, setScreen] = useState<AppScreen>('onboarding');
+  const [selectedVehicle, setSelectedVehicle] = useState<VehicleType>('Cab');
+  const [activeRide, setActiveRide] = useState<RideRecord | null>(null);
+
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#0d1016] sm:p-6">
+      <div className="phone-shell relative overflow-hidden bg-canvas">
+        {screen === 'onboarding' && (
+          <OnboardingScreen onStart={() => setScreen(user ? 'home' : 'login')} />
+        )}
+        {screen === 'login' && (
+          <LoginScreen
+            onBack={() => setScreen('onboarding')}
+            onSuccess={() => setScreen('home')}
+          />
+        )}
+        {screen === 'home' && (
+          <HomeScreen
+            onSelectVehicle={(t) => {
+              setSelectedVehicle(t);
+              setScreen('map-booking');
+            }}
+            onOpenHistory={() => setScreen('history')}
+            onOpenLogin={() => setScreen('login')}
+          />
+        )}
+        {screen === 'map-booking' && (
+          <MapBookingScreen
+            initialVehicle={selectedVehicle}
+            onBack={() => setScreen('home')}
+            onRequireLogin={() => setScreen('login')}
+            onRideCreated={(ride) => {
+              setActiveRide(ride);
+              setScreen('ride-detail');
+            }}
+          />
+        )}
+        {screen === 'ride-detail' && activeRide && (
+          <RideDetailScreen
+            ride={activeRide}
+            onBack={() => setScreen('home')}
+            onUpdated={setActiveRide}
+          />
+        )}
+        {screen === 'history' && (
+          <HistoryScreen
+            onBack={() => setScreen('home')}
+            onSelectRide={(ride) => {
+              setActiveRide(ride);
+              setScreen('ride-detail');
+            }}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
