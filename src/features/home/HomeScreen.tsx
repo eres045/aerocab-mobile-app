@@ -115,7 +115,9 @@ export function HomeScreen({
           onClick={() => onSelectVehicle('Cab')}
           className="relative h-28 overflow-hidden rounded-[22px] shadow-sm ring-1 ring-black/5"
         >
-          <GoogleMapView zoom={14} />
+          <div className="pointer-events-none h-full w-full">
+            <GoogleMapView zoom={14} />
+          </div>
           <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[9.5px] font-bold text-ink shadow">
             Open Map
           </span>
