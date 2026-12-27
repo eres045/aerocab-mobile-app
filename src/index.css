@@ -13,18 +13,18 @@
 
 .phone-shell {
   width: 100%;
-  max-width: 412px;
+  max-width: 396px;
   height: 100dvh;
-  max-height: 860px;
+  max-height: 790px;
 }
 
 @media (min-width: 640px) {
   .phone-shell {
-    height: 844px;
-    border-radius: 44px;
+    height: min(780px, calc(100dvh - 36px));
+    border-radius: 42px;
     box-shadow:
       0 30px 90px rgba(0, 0, 0, 0.55),
-      0 0 0 10px #171a21,
-      0 0 0 11px rgba(255, 255, 255, 0.1);
+      0 0 0 9px #171a21,
+      0 0 0 10px rgba(255, 255, 255, 0.1);
   }
 }

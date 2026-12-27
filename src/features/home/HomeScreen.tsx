@@ -78,7 +78,7 @@ export function HomeScreen({
         <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
           Nearest Ride
         </span>
-        <div className="my-2 flex h-28 items-center justify-center">
+        <div className="my-1.5 flex h-24 items-center justify-center">
           <img
             src="/images/vehicle-cab.png"
             alt="Aero Cab"
@@ -113,10 +113,10 @@ export function HomeScreen({
         <button
           type="button"
           onClick={() => onSelectVehicle('Cab')}
-          className="relative h-40 overflow-hidden rounded-[26px] shadow-sm ring-1 ring-black/5"
+          className="relative h-32 overflow-hidden rounded-[24px] shadow-sm ring-1 ring-black/5"
         >
           <GoogleMapView zoom={14} />
-          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-ink shadow">
+          <span className="absolute right-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-ink shadow">
             Open Map
           </span>
         </button>
@@ -124,7 +124,7 @@ export function HomeScreen({
         <button
           type="button"
           onClick={user ? onOpenHistory : onOpenLogin}
-          className="flex h-40 flex-col items-center justify-center rounded-[26px] bg-blush p-4 text-center transition-transform active:scale-[0.98]"
+          className="flex h-32 flex-col items-center justify-center rounded-[24px] bg-blush p-3 text-center transition-transform active:scale-[0.98]"
         >
           <div className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white shadow-md">
             <User className="h-5 w-5" />

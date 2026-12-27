@@ -136,10 +136,10 @@ export function MapBookingScreen({
       </div>
 
       {/* Dark vehicle header + White booking sheet (matches ref #2 right) */}
-      <div className="relative z-20 -mt-5 overflow-hidden rounded-t-[30px] bg-ink shadow-2xl">
-        <div className="flex items-center justify-between px-5 pb-3 pt-4 text-white">
+      <div className="relative z-20 -mt-4 overflow-hidden rounded-t-[28px] bg-ink shadow-2xl">
+        <div className="flex items-center justify-between px-5 pb-2.5 pt-3.5 text-white">
           <div>
-            <h2 className="text-lg font-bold tracking-tight">{meta.name}</h2>
+            <h2 className="text-base font-bold tracking-tight">{meta.name}</h2>
             <p className="text-[11px] text-white/65">
               {currentEst
                 ? `${currentEst.distanceKm} km · ${currentEst.etaMin} min`
@@ -149,30 +149,30 @@ export function MapBookingScreen({
           <img
             src={meta.img}
             alt={meta.name}
-            className="h-14 w-24 object-contain drop-shadow-lg"
+            className="h-12 w-20 object-contain drop-shadow-lg"
           />
         </div>
 
-        <div className="rounded-t-[26px] bg-white px-5 pb-6 pt-4">
+        <div className="rounded-t-[24px] bg-white px-5 pb-5 pt-3.5">
           {/* Pickup / Drop inputs */}
-          <div className="mb-3.5 space-y-2">
+          <div className="mb-3 space-y-1.5">
             <input
               value={pickup}
               onChange={(e) => setPickup(e.target.value)}
               placeholder="Pickup location"
-              className="h-10 w-full rounded-xl bg-canvas px-3 text-xs font-medium outline-none ring-1 ring-slate-200 focus:ring-ink"
+              className="h-9 w-full rounded-xl bg-canvas px-3 text-xs font-medium outline-none ring-1 ring-slate-200 focus:ring-ink"
             />
             <input
               value={drop}
               onChange={(e) => setDrop(e.target.value)}
               placeholder="Drop location"
-              className="h-10 w-full rounded-xl bg-canvas px-3 text-xs font-medium outline-none ring-1 ring-slate-200 focus:ring-ink"
+              className="h-9 w-full rounded-xl bg-canvas px-3 text-xs font-medium outline-none ring-1 ring-slate-200 focus:ring-ink"
             />
           </div>
 
           {/* Features row */}
-          <p className="mb-2 text-xs font-bold text-ink">Features</p>
-          <div className="mb-4 grid grid-cols-3 gap-2">
+          <p className="mb-1.5 text-[11px] font-bold text-ink">Features</p>
+          <div className="mb-3 grid grid-cols-3 gap-2">
             <div className="rounded-2xl border border-slate-100 bg-canvas p-2.5">
               <Snowflake className="mb-1 h-4 w-4 text-ink" />
               <div className="text-[11px] font-bold">{meta.feature}</div>
