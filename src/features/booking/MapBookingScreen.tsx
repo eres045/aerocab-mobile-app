@@ -1,4 +1,4 @@
-import { ArrowLeft, Gauge, Loader2, Shield, Snowflake, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, Gauge, Loader2, LocateFixed, Shield, Snowflake } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { GoogleMapView } from '../../components/ui/GoogleMapView';
 import { useRiderAuth } from '../../context/RiderAuthContext';
@@ -48,7 +48,9 @@ export function MapBookingScreen({
   const { user } = useRiderAuth();
   const [vehicleType, setVehicleType] = useState<VehicleType>(initialVehicle);
   const [pickup, setPickup] = useState('MG Road Metro');
+  const [pickupCoords, setPickupCoords] = useState({ lat: 12.9719, lng: 77.6101 });
   const [drop, setDrop] = useState('Koramangala 4th Block');
+  const dropCoords = { lat: 12.9352, lng: 77.6245 };
   const [estimates, setEstimates] = useState<FareEstimate[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Cash' | 'Wallet'>('UPI');
   const [promoCode, setPromoCode] = useState('');
@@ -57,13 +59,13 @@ export function MapBookingScreen({
   const [booking, setBooking] = useState(false);
   const [error, setError] = useState('');
 
-  const fetchEstimate = (promo?: string) => {
+  const fetchEstimate = (promo?: string, origin = pickupCoords) => {
     riderApi
       .estimate({
-        pickupLat: 12.9719,
-        pickupLng: 77.6101,
-        dropLat: 12.9352,
-        dropLng: 77.6245,
+        pickupLat: origin.lat,
+        pickupLng: origin.lng,
+        dropLat: dropCoords.lat,
+        dropLng: dropCoords.lng,
         promoCode: promo,
       })
       .then((res) => setEstimates(res.estimates))
@@ -71,8 +73,20 @@ export function MapBookingScreen({
   };
 
   useEffect(() => {
-    fetchEstimate(appliedPromo);
-  }, [appliedPromo]);
+    fetchEstimate(appliedPromo, pickupCoords);
+  }, [appliedPromo, pickupCoords.lat, pickupCoords.lng]);
+
+  const handleUseMyLocation = () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const next = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        setPickupCoords(next);
+        setPickup('Current GPS Location');
+      },
+      () => setError('Location permission denied')
+    );
+  };
 
   const handleApplyPromo = async () => {
     const code = promoCode.trim().toUpperCase();
@@ -101,11 +115,11 @@ export function MapBookingScreen({
     try {
       const res = await riderApi.createBooking({
         pickup,
-        pickupLat: 12.9719,
-        pickupLng: 77.6101,
+        pickupLat: pickupCoords.lat,
+        pickupLng: pickupCoords.lng,
         drop,
-        dropLat: 12.9352,
-        dropLng: 77.6245,
+        dropLat: dropCoords.lat,
+        dropLng: dropCoords.lng,
         vehicleType,
         paymentMethod,
         promoCode: appliedPromo,
@@ -122,7 +136,7 @@ export function MapBookingScreen({
     <div className="relative flex h-full flex-col overflow-hidden bg-white text-ink">
       {/* Top full-bleed map */}
       <div className="relative flex-1">
-        <GoogleMapView center={{ lat: 12.9719, lng: 77.6101 }} zoom={15} />
+        <GoogleMapView center={pickupCoords} drop={dropCoords} zoom={14} />
 
         <div className="absolute inset-x-4 top-10 flex items-center justify-between">
           <button
@@ -150,10 +164,12 @@ export function MapBookingScreen({
           </div>
           <button
             type="button"
+            onClick={handleUseMyLocation}
             className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md"
-            aria-label="Filters"
+            aria-label="Use my GPS location"
+            title="Use my GPS location"
           >
-            <SlidersHorizontal className="h-4 w-4" />
+            <LocateFixed className="h-4 w-4" />
           </button>
         </div>
       </div>

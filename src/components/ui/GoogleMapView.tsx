@@ -1,8 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { loadGoogleMaps } from '../../utils/googleMapsLoader';
 
+interface LatLng {
+  lat: number;
+  lng: number;
+}
+
 interface GoogleMapViewProps {
-  center?: { lat: number; lng: number };
+  center?: LatLng;
+  drop?: LatLng | null;
   zoom?: number;
   className?: string;
 }
@@ -18,6 +24,7 @@ const LIGHT_CLEAN_STYLES: google.maps.MapTypeStyle[] = [
 
 export function GoogleMapView({
   center = { lat: 12.9719, lng: 77.6101 },
+  drop = null,
   zoom = 15,
   className = '',
 }: GoogleMapViewProps) {
@@ -37,6 +44,7 @@ export function GoogleMapView({
           gestureHandling: 'greedy',
           styles: LIGHT_CLEAN_STYLES,
         });
+
         new g.maps.Marker({
           map,
           position: center,
@@ -49,12 +57,41 @@ export function GoogleMapView({
             strokeWeight: 2.5,
           },
         });
+
+        if (drop) {
+          new g.maps.Marker({
+            map,
+            position: drop,
+            icon: {
+              path: g.maps.SymbolPath.CIRCLE,
+              scale: 8,
+              fillColor: '#10b981',
+              fillOpacity: 1,
+              strokeColor: '#ffffff',
+              strokeWeight: 2.5,
+            },
+          });
+
+          new g.maps.Polyline({
+            map,
+            path: [center, drop],
+            geodesic: true,
+            strokeColor: '#141920',
+            strokeOpacity: 0.85,
+            strokeWeight: 3.5,
+          });
+
+          const bounds = new g.maps.LatLngBounds();
+          bounds.extend(center);
+          bounds.extend(drop);
+          map.fitBounds(bounds, { top: 64, bottom: 24, left: 28, right: 28 });
+        }
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [apiKey, center.lat, center.lng, zoom]);
+  }, [apiKey, center.lat, center.lng, drop?.lat, drop?.lng, zoom]);
 
   return <div ref={ref} className={`h-full w-full bg-[#eef2f7] ${className}`} />;
 }

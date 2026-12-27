@@ -51,6 +51,12 @@ export const riderApi = {
 
   getProfile: () => req<{ ok: boolean; user: UserProfile }>('/api/user/profile'),
 
+  updateProfile: (payload: { name?: string; email?: string; city?: string }) =>
+    req<{ ok: boolean; user: UserProfile }>('/api/user/update', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
   getFares: () =>
     req<{ ok: boolean; fares: Record<VehicleType, FareRule>; maxSurge: number }>(
       '/api/settings/fares'
