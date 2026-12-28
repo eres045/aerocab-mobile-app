@@ -6,17 +6,21 @@ import { HistoryScreen } from './features/history/HistoryScreen';
 import { HomeScreen } from './features/home/HomeScreen';
 import { OnboardingScreen } from './features/onboarding/OnboardingScreen';
 import { RideDetailScreen } from './features/ride/RideDetailScreen';
+import { SplashScreen } from './features/splash/SplashScreen';
 import { AppScreen, RideRecord, VehicleType } from './types/app';
 
 export default function App() {
   const { user } = useRiderAuth();
-  const [screen, setScreen] = useState<AppScreen>('onboarding');
+  const [screen, setScreen] = useState<AppScreen>('splash');
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleType>('Cab');
   const [activeRide, setActiveRide] = useState<RideRecord | null>(null);
 
   return (
     <div className="flex h-screen w-full items-center justify-center overflow-hidden bg-[#0d1016] sm:p-4">
-      <div className="phone-shell relative overflow-hidden bg-canvas">
+      <div className="phone-shell relative overflow-hidden bg-black">
+        {screen === 'splash' && (
+          <SplashScreen onComplete={() => setScreen(user ? 'home' : 'onboarding')} />
+        )}
         {screen === 'onboarding' && (
           <OnboardingScreen onStart={() => setScreen(user ? 'home' : 'login')} />
         )}

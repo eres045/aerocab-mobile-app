@@ -1,4 +1,5 @@
 export type AppScreen =
+  | 'splash'
   | 'onboarding'
   | 'login'
   | 'home'
