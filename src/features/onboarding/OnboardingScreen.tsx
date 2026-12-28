@@ -15,13 +15,11 @@ export function OnboardingScreen({ onStart }: OnboardingScreenProps) {
       </div>
 
       <div className="relative z-10 flex items-center justify-between px-6 pt-12">
-        <div className="rounded-2xl bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur-md">
-          <img
-            src="/images/aerocab-logo.png"
-            alt="AeroCab"
-            className="h-7 w-auto object-contain"
-          />
-        </div>
+        <img
+          src="/images/aerocab-logo-dark.png"
+          alt="AeroCab"
+          className="h-9 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+        />
         <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium backdrop-blur-md">
           Bengaluru
         </span>
