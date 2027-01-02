@@ -11,7 +11,7 @@ export function loadGoogleMaps(apiKey: string): Promise<typeof google> {
 
   window.__aerocabMobileMaps = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&v=weekly`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&v=weekly`;
     script.async = true;
     script.defer = true;
     script.onload = () =>

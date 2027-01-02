@@ -1,16 +1,17 @@
-import { ArrowLeft, Car } from 'lucide-react';
+import { Car } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { BottomNav, NavTab } from '../../components/ui/BottomNav';
 import { useRiderAuth } from '../../context/RiderAuthContext';
 import { riderApi } from '../../services/riderApi';
 import { RideRecord } from '../../types/app';
 
 interface HistoryScreenProps {
-  onBack: () => void;
+  onNavigate: (tab: NavTab) => void;
   onSelectRide: (ride: RideRecord) => void;
 }
 
-export function HistoryScreen({ onBack, onSelectRide }: HistoryScreenProps) {
-  const { user, logout } = useRiderAuth();
+export function HistoryScreen({ onNavigate, onSelectRide }: HistoryScreenProps) {
+  const { user } = useRiderAuth();
   const [rides, setRides] = useState<RideRecord[]>([]);
 
   useEffect(() => {
@@ -22,31 +23,16 @@ export function HistoryScreen({ onBack, onSelectRide }: HistoryScreenProps) {
   }, [user]);
 
   return (
-    <div className="flex h-full flex-col bg-canvas px-5 pb-6 pt-10 text-ink">
-      <div className="mb-5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onBack}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <h2 className="text-xl font-bold tracking-tight">My Rides</h2>
+    <div className="flex h-full flex-col bg-canvas text-ink">
+      <div className="flex flex-1 flex-col overflow-hidden px-5 pb-4 pt-10">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-2xl font-bold tracking-tight">My Rides</h2>
+          {user && (
+            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+              {rides.length} total
+            </span>
+          )}
         </div>
-        {user && (
-          <button
-            type="button"
-            onClick={() => {
-              logout();
-              onBack();
-            }}
-            className="rounded-full bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600"
-          >
-            Sign Out
-          </button>
-        )}
-      </div>
 
       {rides.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center rounded-[28px] bg-white p-6 text-center shadow-sm">
@@ -87,6 +73,9 @@ export function HistoryScreen({ onBack, onSelectRide }: HistoryScreenProps) {
           ))}
         </div>
       )}
+      </div>
+
+      <BottomNav active="history" onChange={onNavigate} />
     </div>
   );
 }

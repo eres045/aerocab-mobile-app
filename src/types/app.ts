@@ -5,7 +5,8 @@ export type AppScreen =
   | 'home'
   | 'map-booking'
   | 'ride-detail'
-  | 'history';
+  | 'history'
+  | 'profile';
 
 export type VehicleType = 'Cab' | 'Auto' | 'Bike';
 

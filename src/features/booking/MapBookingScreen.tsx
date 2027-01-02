@@ -1,6 +1,7 @@
 import { ArrowLeft, Gauge, Loader2, LocateFixed, Shield, Snowflake } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { GoogleMapView } from '../../components/ui/GoogleMapView';
+import { PlaceSearchInput } from '../../components/ui/PlaceSearchInput';
 import { useRiderAuth } from '../../context/RiderAuthContext';
 import { riderApi } from '../../services/riderApi';
 import { FareEstimate, RideRecord, VehicleType } from '../../types/app';
@@ -50,7 +51,7 @@ export function MapBookingScreen({
   const [pickup, setPickup] = useState('MG Road Metro');
   const [pickupCoords, setPickupCoords] = useState({ lat: 12.9719, lng: 77.6101 });
   const [drop, setDrop] = useState('Koramangala 4th Block');
-  const dropCoords = { lat: 12.9352, lng: 77.6245 };
+  const [dropCoords, setDropCoords] = useState({ lat: 12.9352, lng: 77.6245 });
   const [estimates, setEstimates] = useState<FareEstimate[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Cash' | 'Wallet'>('UPI');
   const [promoCode, setPromoCode] = useState('');
@@ -74,7 +75,7 @@ export function MapBookingScreen({
 
   useEffect(() => {
     fetchEstimate(appliedPromo, pickupCoords);
-  }, [appliedPromo, pickupCoords.lat, pickupCoords.lng]);
+  }, [appliedPromo, pickupCoords.lat, pickupCoords.lng, dropCoords.lat, dropCoords.lng]);
 
   const handleUseMyLocation = () => {
     if (!navigator.geolocation) return;
@@ -193,19 +194,21 @@ export function MapBookingScreen({
         </div>
 
         <div className="rounded-t-[24px] bg-white px-5 pb-5 pt-3.5">
-          {/* Pickup / Drop inputs */}
+          {/* Pickup / Drop inputs with live Places autocomplete */}
           <div className="mb-2.5 space-y-1.5">
-            <input
+            <PlaceSearchInput
               value={pickup}
-              onChange={(e) => setPickup(e.target.value)}
               placeholder="Pickup location"
-              className="h-9 w-full rounded-xl bg-canvas px-3 text-xs font-medium outline-none ring-1 ring-slate-200 focus:ring-ink"
+              dotColor="dark"
+              onChange={setPickup}
+              onSelect={(place) => setPickupCoords({ lat: place.lat, lng: place.lng })}
             />
-            <input
+            <PlaceSearchInput
               value={drop}
-              onChange={(e) => setDrop(e.target.value)}
               placeholder="Drop location"
-              className="h-9 w-full rounded-xl bg-canvas px-3 text-xs font-medium outline-none ring-1 ring-slate-200 focus:ring-ink"
+              dotColor="emerald"
+              onChange={setDrop}
+              onSelect={(place) => setDropCoords({ lat: place.lat, lng: place.lng })}
             />
             <div className="flex gap-1.5">
               <input

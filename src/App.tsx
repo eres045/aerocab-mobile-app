@@ -5,6 +5,7 @@ import { MapBookingScreen } from './features/booking/MapBookingScreen';
 import { HistoryScreen } from './features/history/HistoryScreen';
 import { HomeScreen } from './features/home/HomeScreen';
 import { OnboardingScreen } from './features/onboarding/OnboardingScreen';
+import { ProfileScreen } from './features/profile/ProfileScreen';
 import { RideDetailScreen } from './features/ride/RideDetailScreen';
 import { SplashScreen } from './features/splash/SplashScreen';
 import { AppScreen, RideRecord, VehicleType } from './types/app';
@@ -36,8 +37,15 @@ export default function App() {
               setSelectedVehicle(t);
               setScreen('map-booking');
             }}
-            onOpenHistory={() => setScreen('history')}
+            onNavigate={(tab) => setScreen(tab)}
             onOpenLogin={() => setScreen('login')}
+          />
+        )}
+        {screen === 'profile' && (
+          <ProfileScreen
+            onNavigate={(tab) => setScreen(tab)}
+            onOpenLogin={() => setScreen('login')}
+            onBookPreset={() => setScreen('map-booking')}
           />
         )}
         {screen === 'map-booking' && (
@@ -60,7 +68,7 @@ export default function App() {
         )}
         {screen === 'history' && (
           <HistoryScreen
-            onBack={() => setScreen('home')}
+            onNavigate={(tab) => setScreen(tab)}
             onSelectRide={(ride) => {
               setActiveRide(ride);
               setScreen('ride-detail');

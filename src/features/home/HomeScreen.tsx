@@ -1,5 +1,6 @@
-import { ArrowRight, Bell, Fuel, Info, Snowflake, User } from 'lucide-react';
+import { ArrowRight, Fuel, Search, Snowflake, User } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { BottomNav, NavTab } from '../../components/ui/BottomNav';
 import { GoogleMapView } from '../../components/ui/GoogleMapView';
 import { useRiderAuth } from '../../context/RiderAuthContext';
 import { riderApi } from '../../services/riderApi';
@@ -7,13 +8,13 @@ import { FareRule, VehicleType } from '../../types/app';
 
 interface HomeScreenProps {
   onSelectVehicle: (type: VehicleType) => void;
-  onOpenHistory: () => void;
+  onNavigate: (tab: NavTab) => void;
   onOpenLogin: () => void;
 }
 
 export function HomeScreen({
   onSelectVehicle,
-  onOpenHistory,
+  onNavigate,
   onOpenLogin,
 }: HomeScreenProps) {
   const { user } = useRiderAuth();
@@ -48,26 +49,22 @@ export function HomeScreen({
   ];
 
   return (
-    <div className="flex h-full flex-col overflow-y-auto bg-canvas px-4 pb-4 pt-6 text-ink">
-      {/* Top Pills */}
-      <div className="mb-3 flex items-center gap-2.5">
+    <div className="flex h-full flex-col bg-canvas text-ink">
+      <div className="flex-1 overflow-y-auto px-4 pb-4 pt-8">
+        {/* Sleek "Where to?" search shortcut */}
         <button
           type="button"
-          onClick={onOpenHistory}
-          className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-white text-xs font-semibold shadow-sm"
+          onClick={() => onSelectVehicle('Cab')}
+          className="mb-3 flex h-12 w-full items-center gap-3 rounded-2xl bg-white px-4 text-left shadow-sm ring-1 ring-black/5 transition-transform active:scale-[0.99]"
         >
-          <Info className="h-3.5 w-3.5 text-slate-600" />
-          My Rides
+          <Search className="h-4 w-4 text-ink" />
+          <span className="flex-1 text-sm font-semibold text-slate-500">
+            Where to?
+          </span>
+          <span className="rounded-full bg-canvas px-2.5 py-1 text-[10.5px] font-bold text-ink">
+            Book Now
+          </span>
         </button>
-        <button
-          type="button"
-          onClick={user ? onOpenHistory : onOpenLogin}
-          className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-white text-xs font-semibold shadow-sm"
-        >
-          <Bell className="h-3.5 w-3.5 text-slate-600" />
-          {user ? 'Alerts' : 'Sign In'}
-        </button>
-      </div>
 
       {/* Featured Nearest Ride Card */}
       <button
@@ -125,7 +122,7 @@ export function HomeScreen({
 
         <button
           type="button"
-          onClick={user ? onOpenHistory : onOpenLogin}
+          onClick={user ? () => onNavigate('profile') : onOpenLogin}
           className="flex h-28 flex-col items-center justify-center rounded-[22px] bg-blush p-3 text-center transition-transform active:scale-[0.98]"
         >
           <div className="mb-1.5 flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white shadow-md">
@@ -143,8 +140,8 @@ export function HomeScreen({
         </button>
       </div>
 
-      {/* Dark Bento Card — Ride Tiers */}
-      <div className="mt-3 flex-1 rounded-[26px] bg-ink p-4 text-white shadow-xl">
+      {/* Dark Bento Card — Ride Tiers (tightened, no empty void) */}
+      <div className="mt-3 rounded-[26px] bg-ink p-4 text-white shadow-xl">
         <div className="mb-2 flex items-center justify-between">
           <span className="text-[10px] font-bold uppercase tracking-widest text-white/50">
             Choose Your Ride
@@ -173,6 +170,9 @@ export function HomeScreen({
           ))}
         </div>
       </div>
+      </div>
+
+      <BottomNav active="home" onChange={onNavigate} />
     </div>
   );
 }

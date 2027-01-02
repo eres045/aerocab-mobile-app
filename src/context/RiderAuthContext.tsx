@@ -11,8 +11,7 @@ import { UserProfile } from '../types/app';
 interface RiderAuthContextValue {
   user: UserProfile | null;
   setSession: (token: string, user: UserProfile) => void;
-  updateLocalEmail: (email: string) => void;
-  updateLocalName: (fullName: string) => void;
+  saveProfile: (payload: { name?: string; email?: string; city?: string }) => Promise<void>;
   refreshProfile: () => Promise<void>;
   logout: () => void;
 }
@@ -42,22 +41,11 @@ export function RiderAuthProvider({ children }: { children: ReactNode }) {
     setUser(nextUser);
   };
 
-  const updateLocalEmail = (email: string) => {
-    setUser((prev) => (prev ? { ...prev, email } : prev));
-    try {
-      window.localStorage.setItem('aerocab_recovery_email', email);
-    } catch {
-      // ignore storage errors
-    }
-  };
-
-  const updateLocalName = (fullName: string) => {
-    setUser((prev) => (prev ? { ...prev, name: fullName } : prev));
-    try {
-      window.localStorage.setItem('aerocab_full_name', fullName);
-    } catch {
-      // ignore storage errors
-    }
+  const saveProfile = async (payload: { name?: string; email?: string; city?: string }) => {
+    setUser((prev) => (prev ? { ...prev, ...payload } : prev));
+    if (!getRiderToken()) return;
+    const res = await riderApi.updateProfile(payload);
+    setUser(res.user);
   };
 
   const logout = () => {
@@ -67,7 +55,7 @@ export function RiderAuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <RiderAuthContext.Provider
-      value={{ user, setSession, updateLocalEmail, updateLocalName, refreshProfile, logout }}
+      value={{ user, setSession, saveProfile, refreshProfile, logout }}
     >
       {children}
     </RiderAuthContext.Provider>

@@ -21,7 +21,7 @@ const COUNTRIES = [
 ];
 
 export function LoginScreen({ onBack, onSuccess }: LoginScreenProps) {
-  const { setSession, updateLocalEmail, updateLocalName } = useRiderAuth();
+  const { setSession, saveProfile } = useRiderAuth();
   const [step, setStep] = useState<'phone' | 'otp' | 'email' | 'name' | 'terms' | 'notifications'>('phone');
   const [country, setCountry] = useState(COUNTRIES[0]);
   const [showCountries, setShowCountries] = useState(false);
@@ -111,7 +111,8 @@ export function LoginScreen({ onBack, onSuccess }: LoginScreenProps) {
       <NameStep
         onBack={() => setStep('email')}
         onSubmit={(first, last) => {
-          updateLocalName([first, last].filter(Boolean).join(' '));
+          const fullName = [first, last].filter(Boolean).join(' ');
+          void saveProfile({ name: fullName }).catch(() => {});
           const alreadyAccepted = window.localStorage.getItem('aerocab_terms_accepted') === 'true';
           if (alreadyAccepted) {
             onSuccess();
@@ -129,7 +130,7 @@ export function LoginScreen({ onBack, onSuccess }: LoginScreenProps) {
         onBack={() => setStep('otp')}
         onSkip={() => setStep('name')}
         onSubmit={(email) => {
-          updateLocalEmail(email);
+          void saveProfile({ email }).catch(() => {});
           setStep('name');
         }}
       />
