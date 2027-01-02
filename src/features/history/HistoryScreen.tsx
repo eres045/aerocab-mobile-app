@@ -65,7 +65,17 @@ export function HistoryScreen({ onNavigate, onSelectRide }: HistoryScreenProps) 
               </div>
               <div className="text-right">
                 <div className="text-sm font-extrabold">₹{r.fare}</div>
-                <div className="text-[10.5px] font-semibold text-emerald-600">
+                <div
+                  className={`text-[10.5px] font-semibold ${
+                    r.status === 'Cancelled'
+                      ? 'text-rose-500'
+                      : r.status === 'Completed'
+                        ? 'text-emerald-600'
+                        : r.status === 'Pending'
+                          ? 'text-amber-600'
+                          : 'text-sky-600'
+                  }`}
+                >
                   {r.status}
                 </div>
               </div>

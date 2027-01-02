@@ -12,18 +12,34 @@ interface HomeScreenProps {
   onOpenLogin: () => void;
 }
 
+const FARES_CACHE_KEY = 'aerocab_fares_cache';
+
 export function HomeScreen({
   onSelectVehicle,
   onNavigate,
   onOpenLogin,
 }: HomeScreenProps) {
   const { user } = useRiderAuth();
-  const [fares, setFares] = useState<Record<VehicleType, FareRule> | null>(null);
+  const [fares, setFares] = useState<Record<VehicleType, FareRule> | null>(() => {
+    try {
+      const raw = window.sessionStorage.getItem(FARES_CACHE_KEY);
+      return raw ? (JSON.parse(raw) as Record<VehicleType, FareRule>) : null;
+    } catch {
+      return null;
+    }
+  });
 
   useEffect(() => {
     riderApi
       .getFares()
-      .then((res) => setFares(res.fares))
+      .then((res) => {
+        setFares(res.fares);
+        try {
+          window.sessionStorage.setItem(FARES_CACHE_KEY, JSON.stringify(res.fares));
+        } catch {
+          // ignore storage errors
+        }
+      })
       .catch(() => {});
   }, []);
 
