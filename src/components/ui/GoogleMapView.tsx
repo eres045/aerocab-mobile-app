@@ -41,6 +41,7 @@ export function GoogleMapView({
           center,
           zoom,
           disableDefaultUI: true,
+          keyboardShortcuts: false,
           gestureHandling: 'greedy',
           styles: LIGHT_CLEAN_STYLES,
         });
@@ -84,7 +85,7 @@ export function GoogleMapView({
           const bounds = new g.maps.LatLngBounds();
           bounds.extend(center);
           bounds.extend(drop);
-          map.fitBounds(bounds, { top: 64, bottom: 24, left: 28, right: 28 });
+          map.fitBounds(bounds, { top: 76, bottom: 56, left: 32, right: 32 });
         }
       })
       .catch(() => {});
