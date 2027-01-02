@@ -136,7 +136,7 @@ export function MapBookingScreen({
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-white text-ink">
       {/* Top full-bleed map */}
-      <div className="relative flex-1">
+      <div className="relative z-0 flex-1">
         <GoogleMapView center={pickupCoords} drop={dropCoords} zoom={14} />
 
         <div className="absolute inset-x-4 top-10 flex items-center justify-between">
@@ -176,7 +176,7 @@ export function MapBookingScreen({
       </div>
 
       {/* Dark vehicle header + White booking sheet (matches ref #2 right) */}
-      <div className="relative z-20 rounded-t-[26px] bg-ink shadow-2xl">
+      <div className="relative z-30 rounded-t-[26px] bg-ink shadow-2xl">
         <div className="flex items-center justify-between px-5 pb-2.5 pt-3.5 text-white">
           <div>
             <h2 className="text-base font-bold tracking-tight">{meta.name}</h2>

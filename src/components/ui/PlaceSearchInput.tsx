@@ -70,7 +70,12 @@ export function PlaceSearchInput({
         }
         const service = new g.maps.places.AutocompleteService();
         service.getPlacePredictions(
-          { input: query, componentRestrictions: { country: 'in' } },
+          {
+            input: query,
+            componentRestrictions: { country: 'in' },
+            location: new g.maps.LatLng(12.9719, 77.6101),
+            radius: 50000,
+          },
           (results, status) => {
             if (cancelled) return;
             if (status === g.maps.places.PlacesServiceStatus.OK && results?.length) {
@@ -148,7 +153,7 @@ export function PlaceSearchInput({
       </div>
 
       {open && predictions.length > 0 && (
-        <div className="absolute inset-x-0 bottom-10 z-50 max-h-44 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
+        <div className="absolute inset-x-0 bottom-11 z-[100] max-h-52 overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
           {predictions.map((item) => (
             <button
               key={item.placeId || item.label}
